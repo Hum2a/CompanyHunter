@@ -1,10 +1,12 @@
 # Privacy Policy
 
-Last updated: March 20, 2023
+Last updated: December 2026
 
 ## Introduction
 
-CompanyHunter ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our job search platform.
+CompanyHunter is open-source software maintained by Humza Butt ([GitHub @Hum2a](https://github.com/Hum2a)). There is no hosted CompanyHunter service. This note describes what the software itself does with data when you run it.
+
+The app does not create accounts, send newsletters, or persist saved companies. Search queries are sent to the local Flask API and, from there, to Google and to whichever job boards you configured.
 
 ## Information We Collect
 
@@ -95,7 +97,7 @@ We may update this Privacy Policy from time to time. We will notify you of any c
 ## Contact Us
 
 If you have questions about this Privacy Policy, please contact us at:
-- Email: privacy@companyhunter.com
+- GitHub: [Hum2a/CompanyHunter](https://github.com/Hum2a/CompanyHunter)
 - Address: [Your Company Address]
 
 ## Legal Compliance

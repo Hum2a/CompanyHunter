@@ -1,10 +1,10 @@
 # Terms of Service
 
-Last updated: March 20, 2023
+Last updated: December 2026
 
 ## 1. Agreement to Terms
 
-By accessing or using CompanyHunter ("the Service"), you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you may not access the Service.
+CompanyHunter is source code you run yourself. It is not a hosted product, and the current app does not create user accounts. By using or redistributing the software, you agree to these terms and to the MIT licence in [LICENSE](LICENSE). If you disagree, do not use the software.
 
 ## 2. Definitions
 
@@ -80,7 +80,7 @@ These Terms shall be governed by and construed in accordance with the laws of [Y
 ## 12. Contact Information
 
 For questions about these Terms, please contact us at:
-- Email: legal@companyhunter.com
+- GitHub: [Hum2a/CompanyHunter](https://github.com/Hum2a/CompanyHunter)
 - Address: [Your Company Address]
 
 ## 13. Severability

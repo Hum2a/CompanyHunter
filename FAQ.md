@@ -18,9 +18,10 @@ We currently integrate with:
 ## Technical Questions
 
 ### What are the system requirements?
-- Node.js v14 or higher
-- Python 3.9 or higher
-- Modern web browser (Chrome, Firefox, Safari, Edge)
+- Node.js 18 or newer
+- Python 3.9 or newer
+- A modern browser (Chrome, Firefox, Safari, or Edge)
+- Your own Google Maps key and at least one job-board credential
 
 ### How do I set up the development environment?
 See our [Contributing Guide](CONTRIBUTING.md) for detailed setup instructions.
@@ -41,11 +42,7 @@ Please open an issue on our GitHub repository with:
 - Google Maps: [Get API key](https://developers.google.com/maps)
 
 ### Are there rate limits?
-Yes, each API has its own rate limits:
-- Adzuna: 1000 requests/day
-- Reed: 500 requests/day
-- Indeed: 1000 requests/day
-- Google Maps: Varies by service
+Each provider enforces its own quota on the keys you supply. CompanyHunter does not add a rate limiter of its own. Check the current limits in the Adzuna, Reed, Indeed, and Google Cloud consoles for your project.
 
 ## Features
 
@@ -57,13 +54,10 @@ The map interface uses Google Maps to:
 - Provide directions
 
 ### Can I save job searches?
-Yes, you can:
-- Save favorite jobs
-- Create custom search filters
-- Set up job alerts
+The results screen has a save action, and the API exposes `POST /api/save`, but the handler does not store anything yet. Filters apply to the current search only. Job alerts are not implemented. See [TODO.md](TODO.md).
 
 ### Is there a mobile app?
-Not yet, but our web application is fully responsive and works on all devices.
+There is no native app. The web UI is laid out to work on narrower screens.
 
 ## Troubleshooting
 
@@ -110,4 +104,4 @@ See our [Terms of Service](TERMS.md) for usage guidelines and limitations.
 
 ---
 
-*Last updated: March 20, 2023* 
+*Last updated: December 2026* 
