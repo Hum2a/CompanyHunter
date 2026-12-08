@@ -1,233 +1,202 @@
-# CompanyHunter 🎯
+# CompanyHunter
 
-<div align="center">
+Search nearby jobs from several boards at once, then see them on a map.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge&logo=appveyor)](https://github.com/yourusername/CompanyHunter/releases)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge&logo=appveyor)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![React](https://img.shields.io/badge/react-18.0%2B-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![Flask](https://img.shields.io/badge/flask-2.0%2B-red?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Flask](https://img.shields.io/badge/flask-2.0%2B-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 
-</div>
+CompanyHunter is a local full-stack job search app. A React client collects one or more UK locations, a radius, and optional category or job-type filters. A Flask API geocodes the search with Google Maps, asks whichever job boards you have credentials for, and returns listings with coordinates and company details.
 
-<div align="center">
-  <img src="https://i.imgur.com/placeholder-for-screenshot.png" alt="CompanyHunter Screenshot" width="800">
-  <br>
-  <em>Find your dream job with our advanced multi-API job search platform</em>
-</div>
+There is no hosted demo. Run it on your machine with your own API keys.
 
-## ✨ Features
+## Contents
 
-<details>
-<summary>Click to expand features</summary>
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [API](#api)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [Licence](#licence)
+- [Contact](#contact)
 
-| Feature | Description | Status |
-|---------|-------------|--------|
-| 🔄 Multi-API Integration | Aggregates job listings from Adzuna, Reed, Indeed, and more | ✅ |
-| 🗺️ Interactive Map | Visualize job locations using Google Maps | ✅ |
-| 🔍 Advanced Filtering | Filter by job category, job type, and distance | ✅ |
-| 🎨 Modern UI | Sleek design with animations powered by Framer Motion | ✅ |
-| 🏢 Company Info | View detailed company information and metadata | ✅ |
-| 📱 Responsive Design | Works on desktop and mobile devices | ✅ |
+## Features
 
-</details>
+- Aggregates listings from Adzuna, Reed, Indeed, and Google Cloud Talent (Google Jobs). A source is used only when its credentials are set.
+- Searches several locations in one go, with a radius in kilometres.
+- Filters by job category and job type. Options come from `GET /api/categories` and `GET /api/job_types`.
+- Shows results on a Google Map (`@react-google-maps/api`), centred on London by default.
+- Looks up company address, phone, website, and a Maps link through the Places API when a listing does not already include them.
+- Suggests UK place names from a local list while you type.
+- Animated layout with Framer Motion, and a layout that works on narrower screens.
 
-## 🚀 Technology Stack
+Work in progress, not wired into the web app:
 
-### Frontend
-<div align="center">
+- Saving a company calls `POST /api/save`, which acknowledges the request and does not store it.
+- `server/openStreetMapsAPI.py` can look up offices near a UK postcode via OpenStreetMap. It is a standalone script.
+- `server/wikiscrape.py` is a small Wikipedia category helper and needs the `mediawiki` package, which is not in `requirements.txt`.
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| React | 18.0+ | UI Framework |
-| Framer Motion | Latest | Animations |
-| Google Maps API | Latest | Map Integration |
-| Styled Components | Latest | CSS-in-JS |
+## Tech stack
 
-</div>
+| Layer | What it uses |
+| --- | --- |
+| Frontend | React 19, React Router 7, Create React App (`react-scripts` 5), Framer Motion |
+| Maps | `@react-google-maps/api`, Google Geocoding and Places on the server |
+| Backend | Python 3.9+, Flask, Flask-CORS, `python-dotenv`, `requests`, `aiohttp` |
+| Job boards | Adzuna, Reed, Indeed publisher API, Google API Python client (Cloud Talent) |
 
-### Backend
-<div align="center">
+The example environment file lists database, Redis, JWT, and email settings. The running app does not read those variables.
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| Python | 3.9+ | Backend Language |
-| Flask | 2.0+ | Web Framework |
-| aiohttp | Latest | Async HTTP Client |
-| SQLAlchemy | Latest | Database ORM |
+## Getting started
 
-</div>
+### Prerequisites
 
-## 📋 Prerequisites
+- Node.js 18 or newer and npm
+- Python 3.9 or newer
+- A [Google Maps API key](https://console.cloud.google.com/google/maps-apis/credentials) with Geocoding, Places, and Maps JavaScript enabled
+- At least one job-board credential. Adzuna is the usual starting point: [developer.adzuna.com](https://developer.adzuna.com/)
 
-<details>
-<summary>System Requirements</summary>
+### Install
 
-- Node.js (v14+)
-- Python (v3.9+)
-- API keys for the services:
-  - Google Maps API key
-  - Adzuna API credentials
-  - Reed API key (optional)
-  - Indeed Publisher ID (optional)
-
-</details>
-
-## 🔧 Installation
-
-### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/yourusername/CompanyHunter.git
+git clone https://github.com/Hum2a/CompanyHunter.git
 cd CompanyHunter
 ```
 
-### 2️⃣ Backend Setup
+Backend:
+
 ```bash
 cd server
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Create .env file with your API keys
-touch .env
+cp .env.example .env
 ```
 
-<details>
-<summary>Backend Environment Variables</summary>
+Frontend, from the repository root:
 
-```env
-# Required
-GOOGLE_MAPS_API_KEY=your_google_maps_api_key
-ADZUNA_APP_ID=your_adzuna_app_id
-ADZUNA_API_KEY=your_adzuna_api_key
-
-# Optional
-REED_API_KEY=your_reed_api_key
-INDEED_PUBLISHER_ID=your_indeed_publisher_id
-```
-
-</details>
-
-### 3️⃣ Frontend Setup
 ```bash
 cd client
 npm install
-
-# Create .env file for frontend
-touch .env
+cp .env.example .env
 ```
 
-<details>
-<summary>Frontend Environment Variables</summary>
+### Environment variables
+
+Copy the examples and replace the placeholders. Do not commit `.env` files.
+
+**`server/.env`** (names the code actually reads):
 
 ```env
-REACT_APP_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+GOOGLE_MAPS_API_KEY=
+ADZUNA_APP_ID=
+ADZUNA_API_KEY=
+REED_API_KEY=
+INDEED_PUBLISHER_ID=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_PROJECT_ID=
+```
+
+`GOOGLE_MAPS_API_KEY` is required for a search to geocode. Job connectors are skipped when their keys are missing or still set to the example placeholders. Google Jobs also needs the OAuth client id, client secret, and project id.
+
+**`client/.env`:**
+
+```env
+REACT_APP_GOOGLE_MAPS_API_KEY=
 REACT_APP_API_URL=http://localhost:5000
 ```
 
-</details>
+Create React App only exposes variables that start with `REACT_APP_`. Restart `npm start` after you change them.
 
-## 🚀 Running the Application
+### Run
 
-### Backend Server
+In one terminal:
+
 ```bash
 cd server
+source venv/bin/activate
 python app.py
 ```
 
-### Frontend Development Server
+Flask listens on port 5000 with the debugger on.
+
+In another:
+
 ```bash
 cd client
 npm start
 ```
 
-> The application will be available at [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000). Enter a place (you can add more than one), set the radius, optionally pick filters, and search. Listings appear in the results list and on the map.
 
-## 📖 How to Use
+## Scripts
 
-<details>
-<summary>User Guide</summary>
+| Where | Command | What it does |
+| --- | --- | --- |
+| `client/` | `npm start` | Development server on port 3000 |
+| `client/` | `npm test` | Jest via Create React App (watch mode) |
+| `client/` | `npm run build` | Production bundle in `client/build` |
+| `server/` | `python app.py` | Flask API on port 5000 |
 
-1. **Search for Jobs** 🔍
-   - Enter a location (city, address, or postal code)
-   - Set a search radius using the slider
-   - Click "Search Jobs"
+There is no backend test runner in the repository.
 
-2. **Filter Results** ⚙️
-   - Use the Filter Options panel to filter by job category and job type
-   - Selected filters will be displayed as tags
+## Project structure
 
-3. **View Job Details** 📄
-   - Click on a job card to view detailed information
-   - Job location is displayed on the map
-
-4. **Save Favorites** ⭐
-   - Click the "Save" button on a job to save it to your favorites
-
-</details>
-
-## 📁 Project Structure
-
-```plaintext
+```text
 CompanyHunter/
-├── client/                  # React frontend
-│   ├── public/              # Static files
-│   └── src/                 # Source files
-│       ├── components/      # React components
-│       └── App.js           # Main application component
-│
-└── server/                  # Flask backend
-    ├── api_connectors/      # API connector modules
-    │   ├── adzuna_connector.py
-    │   ├── reed_connector.py
-    │   ├── indeed_connector.py
-    │   ├── google_jobs_connector.py
-    │   └── aggregator.py    # Job aggregation logic
-    ├── app.py               # Flask application
-    └── requirements.txt     # Python dependencies
+├── client/                         # React app
+│   ├── public/
+│   └── src/
+│       ├── components/             # Search, filters, map, results, layout
+│       ├── config/                 # API URL and map defaults
+│       ├── data/ukLocations.js     # Local place-name suggestions
+│       ├── hooks/useJobSearch.js
+│       └── pages/HomePage.js
+├── server/
+│   ├── api_connectors/             # Adzuna, Reed, Indeed, Google Jobs, aggregator
+│   ├── app.py                      # Flask routes
+│   ├── openStreetMapsAPI.py        # Standalone office search
+│   ├── wikiscrape.py               # Standalone Wikipedia helper
+│   ├── requirements.txt
+│   └── .env.example
+├── docs/                           # Architecture, development, deployment
+├── FAQ.md
+├── TODO.md
+└── LICENSE
 ```
 
-## 🔜 Future Enhancements
+## API
 
-<details>
-<summary>Planned Features</summary>
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/jobs` | `location` (required), `radius` (km, default 10), repeatable `category` and `job_type` |
+| `GET` | `/api/categories` | Categories exposed by the enabled connectors |
+| `GET` | `/api/job_types` | Job types exposed by the enabled connectors |
+| `POST` | `/api/save` | Accepts JSON and returns success. Nothing is persisted |
 
-- [ ] User authentication and saved job management
-- [ ] Email notifications for new job matches
-- [ ] Enhanced company profiles with reviews and ratings
-- [ ] Salary insights and comparisons
-- [ ] Application tracking system
-- [ ] AI-powered job matching
-- [ ] Resume builder and optimization
-- [ ] Interview preparation tools
+`/api/jobs` responds with `total`, `results`, and the geocoded `coordinates`.
 
-</details>
+## Deployment
 
-## 📄 License
+This repository has no deploy workflow or live site. A typical split is a static host for `npm run build` and a Python host for `app.py`.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Set `REACT_APP_API_URL` to the public API origin before you build the client. Point the Maps key’s HTTP referrer restrictions at the site you actually serve. See [docs/deployment.md](docs/deployment.md).
 
-## 🙏 Acknowledgements
+## Contributing
 
-<div align="center">
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [SECURITY.md](SECURITY.md).
 
-| Technology | Link |
-|------------|------|
-| React | [reactjs.org](https://reactjs.org/) |
-| Flask | [flask.palletsprojects.com](https://flask.palletsprojects.com/) |
-| Google Maps | [developers.google.com/maps](https://developers.google.com/maps) |
-| Adzuna API | [developer.adzuna.com](https://developer.adzuna.com/) |
-| Reed API | [reed.co.uk/developers](https://www.reed.co.uk/developers/jobseeker) |
-| Indeed API | [developer.indeed.com](https://developer.indeed.com/) |
-| Framer Motion | [framer.com/motion/](https://www.framer.com/motion/) |
+## Licence
 
-</div>
+MIT. Copyright (c) 2026 Humza Butt. See [LICENSE](LICENSE).
 
----
+## Contact
 
-<div align="center">
+Humza Butt — [GitHub @Hum2a](https://github.com/Hum2a)
 
-Made with ❤️ by [Your Name](https://github.com/yourusername)
-
-[![GitHub followers](https://img.shields.io/github/followers/yourusername?style=social)](https://github.com/yourusername)
-[![Twitter Follow](https://img.shields.io/twitter/follow/yourusername?style=social)](https://twitter.com/yourusername)
-
-</div>
+Questions about using the project: [SUPPORT.md](SUPPORT.md).
